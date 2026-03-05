@@ -21,7 +21,7 @@ export class TestLayerSwoole extends Stack {
         BREF_PHP_RUNNER: "\\Bref\\Runner\\Swoole",
       },
 
-      runtime: Runtime.PROVIDED_AL2,
+      runtime: Runtime.PROVIDED_AL2023,
       layers: [
         LayerVersion.fromLayerVersionArn(this, `lambda-layer-bref`, props.lambdaLayers.bref),
         LayerVersion.fromLayerVersionArn(this, `lambda-layer-swoole`, props.lambdaLayers.swoole),
