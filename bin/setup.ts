@@ -2,6 +2,7 @@
 import 'source-map-support/register';
 import * as cdk from 'aws-cdk-lib';
 import { StackProps, StackPropsWithVpc } from "../src/props";
+import { TestCostGuardrails } from "../src/stacks/cost-guardrails";
 import { TestLayerSwoole } from "../src/stacks/layer-swoole";
 import { TestNetworkInterfaces } from "../src/stacks/network-interfaces";
 import { TestRoles } from "../src/stacks/roles";
@@ -43,6 +44,15 @@ new TestLayerSwoole(app, `${aws_stack_prefix}layer-swoole`, {
     ...stackProps,
     stackName: `${aws_stack_prefix}layer-swoole`,
     description: "Test the Swoole layer of Bref.",
+});
+
+new TestCostGuardrails(app, `${aws_stack_prefix}cost-guardrails`, {
+    ...stackProps,
+    stackName: `${aws_stack_prefix}cost-guardrails`,
+    description: "A monthly budget and Cost Anomaly Detection, alerting through SNS.",
+    monthlyBudgetUsd: Number(process.env.COST_BUDGET_USD ?? 20),
+    anomalyImpactUsd: Number(process.env.COST_ANOMALY_USD ?? 10),
+    alertEmail: process.env.COST_ALERT_EMAIL || undefined,
 });
 
 new TestRoles(app, `${aws_stack_prefix}roles`, {
