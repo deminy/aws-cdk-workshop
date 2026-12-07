@@ -78,7 +78,7 @@ new TestStateMachineSelectiveExecution(app, `${aws_stack_prefix}state-machine-se
 const stackVpc = new TestVpc(app, `${aws_stack_prefix}vpc`, {
     ...stackProps,
     stackName: `${aws_stack_prefix}vpc`,
-    description: "The customized VPC to have our EKS service running inside.",
+    description: "A VPC with public and private subnets in two AZs.",
 });
 
 const stackPropsWithVpc: StackPropsWithVpc = {
