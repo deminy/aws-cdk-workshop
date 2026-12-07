@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Unit tests (aws-cdk-lib/assertions)
+        run: npm test
+      - name: Synthesize every stack (no AWS credentials)
+        env:
+          AWS_ACCOUNT_ID: '123456789012'
+          AWS_REGION: us-east-1
+        # The VPC looks up the region's AZs; seed the context so synth runs offline.
+        run: |
+          echo '{"availability-zones:account=123456789012:region=us-east-1":["us-east-1a","us-east-1b"]}' > cdk.context.json
+          npx cdk synth --quiet --no-lookups
