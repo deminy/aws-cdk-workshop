@@ -2,6 +2,14 @@
 
 To test the Swoole layer of Bref.
 
+```mermaid
+flowchart LR
+  Invoke([aws lambda invoke]) --> Fn["Lambda function<br/>provided.al2023, index.php"]
+  Bref[Bref PHP layer] -.-> Fn
+  Swoole[Swoole layer] -.-> Fn
+  Fn --> Logs["CloudWatch log group<br/>1-day retention"]
+```
+
 ```bash
 cdk synth test-layer-swoole
 cdk synth test-layer-swoole > ./test-layer-swoole.yaml

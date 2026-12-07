@@ -2,6 +2,17 @@
 
 How to run states selectively in a state machine.
 
+```mermaid
+flowchart TD
+  A{State A Choice} -->|state_a_1| A1[Execute State A-1]
+  A -->|state_a_2| A2[Execute State A-2]
+  A -->|otherwise| B
+  A1 --> B{State B Choice}
+  A2 --> B
+  B -->|state_b| BB[Execute State B]
+  B -->|otherwise| Skip([State B Skipped])
+```
+
 ```bash
 cdk synth test-state-machine-selective-execution
 cdk synth test-state-machine-selective-execution > ./test-state-machine-selective-execution.yaml

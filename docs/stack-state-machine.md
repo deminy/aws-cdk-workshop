@@ -2,6 +2,15 @@
 
 To test state machines in AWS.
 
+```mermaid
+flowchart TD
+  Start["Execution Started<br/>sleep 1s"] --> Par{{Parallel Running Tasks}}
+  Par --> Fast["Fast Track<br/>sleep 3s"]
+  Par --> Slow["Slow Track<br/>sleep 7s"]
+  Fast --> End["Execution Finished<br/>sleep 1s"]
+  Slow --> End
+```
+
 ```bash
 cdk synth test-state-machine
 cdk synth test-state-machine > ./test-state-machine.yaml

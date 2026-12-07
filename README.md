@@ -1,6 +1,33 @@
 # Workshop: AWS CDK
 
+[![CI](https://github.com/deminy/aws-cdk-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/deminy/aws-cdk-workshop/actions/workflows/ci.yml)
+
 Demonstration of building API services using AWS CDK, with each stack configured as Infrastructure as Code (IaC).
+
+Small, self-contained CDK (TypeScript) stacks, one AWS feature each: Step Functions patterns, IAM roles, a VPC with
+network interfaces, PHP on Lambda with Bref and Swoole, and account cost guardrails. Each stack has a page under
+[docs/](docs/) with a diagram and the commands to deploy and try it.
+
+## Layout
+
+```
+bin/setup.ts          # the CDK app: reads the environment, creates every stack
+src/props.ts          # props shared by the stacks (name prefix, Lambda layer ARNs)
+src/stacks/*.ts       # one file per stack
+src/lambdas/          # Lambda function code that is deployed as an asset
+test/stacks.test.ts   # unit tests with aws-cdk-lib/assertions
+docs/stack-*.md       # one page per stack
+```
+
+## Test Without an AWS Account
+
+```bash
+npm install
+npx tsc --noEmit   # type-check
+npm test           # unit tests: assert on the synthesized CloudFormation templates
+```
+
+CI (GitHub Actions) runs both, then `cdk synth` for every stack with a placeholder account and no credentials.
 
 ## Setup The Project With AWS CDK
 

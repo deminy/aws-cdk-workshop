@@ -2,6 +2,13 @@
 
 How to use map in state machines.
 
+```mermaid
+flowchart TD
+  Iter["Iterator (Pass)<br/>result: two items"] --> Map{{"Map<br/>max concurrency 1"}}
+  Map -->|each item| Pass[Pass]
+  Map --> Final["Final (Pass)"]
+```
+
 ```bash
 cdk synth test-state-machine-map
 cdk synth test-state-machine-map > ./test-state-machine-map.yaml
